@@ -51,18 +51,18 @@ function Menu() {
       className="min-h-screen bg-[#F7F0E7] px-5 py-10 text-[#38251F] md:py-14"
     >
       <div className="mx-auto max-w-6xl md:px-1">
-        <header className="mx-auto mb-8 max-w-2xl text-center">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#6B1F32]">
-            Love Point Cafe
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl">Menu</h1>
-          <p className="mt-3 text-sm leading-6 text-[#38251F]/70">
-            Choose a category to see the items and prices. Order directly on
-            WhatsApp.
-          </p>
-        </header>
-
         <div className="grid gap-5 md:grid-cols-[205px_minmax(0,1fr)] md:items-start">
+          <header className="mb-3 flex w-full flex-col items-center justify-center text-center md:col-start-2">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#6B1F32]">
+              Love Point Cafe
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl">Menu</h1>
+            <p className="mt-3 text-sm leading-6 text-[#38251F]/70">
+              Choose a category to see the items and prices. Order directly on
+              WhatsApp.
+            </p>
+          </header>
+
           <nav
             aria-labelledby="menu-categories-heading"
             className="min-w-0 rounded-xl border border-[#38251F]/10 bg-white p-3 shadow-sm"
@@ -105,10 +105,6 @@ function Menu() {
                 {selectedSection.items.length === 1 ? 'item' : 'items'}
               </p>
             </header>
-
-            <p className="mb-4 text-center text-xs text-[#38251F]/60">
-              Menu images are for visual reference; presentation may vary.
-            </p>
 
             <div className={`grid gap-4 ${gridColumns}`}>
               {visibleItems.map((item) => (
@@ -178,7 +174,7 @@ function Menu() {
           </section>
         </div>
 
-        <section className="mx-auto mt-9 flex max-w-3xl flex-col items-center justify-between gap-4 rounded-xl border border-[#38251F]/10 bg-white p-5 text-center sm:flex-row sm:text-left">
+        <section className="mx-auto mt-9 flex max-w-6xl flex-col items-center justify-between gap-4 rounded-xl border border-[#38251F]/10 bg-white p-5 text-center sm:flex-row sm:text-left">
           <div>
             <h2 className="font-serif text-xl">Original menu PDF</h2>
             <p className="mt-1 text-sm text-[#38251F]/65">
