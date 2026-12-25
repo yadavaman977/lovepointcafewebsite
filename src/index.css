@@ -1,0 +1,55 @@
+
+@import "tailwindcss";
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #F7F0E7;
+  color: #38251F;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.review-marquee {
+  overflow: hidden;
+}
+
+.review-track {
+  display: flex;
+  width: max-content;
+  animation: review-marquee-scroll 24s linear infinite;
+  will-change: transform;
+}
+
+.review-track-group {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+@keyframes review-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: #6B1F32;
+  color: #F7F0E7;
+}
+
+
