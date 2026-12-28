@@ -1,51 +1,40 @@
-import menuData from '../data/menuData.js'
-
-const inspirationGalleryItems = [
-  {
-    name: 'Cafe ambience',
-    category: 'Cafe atmosphere',
-    image:
-      'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=75',
-    alt: 'Cafe interior',
-  },
-  {
-    name: 'Coffee moment',
-    category: 'Cafe favourites',
-    image:
-      'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=75',
-    alt: 'A cup of coffee',
-  },
-  {
-    name: 'A meal shared together',
-    category: 'Dining together',
-    image:
-      'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=75',
-    alt: 'Friends sharing a meal',
-  },
-  {
-    name: 'Fresh from the kitchen',
-    category: 'Food preparation',
-    image:
-      'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=75',
-    alt: 'A chef preparing food',
-  },
-]
-
 const galleryItems = [
   {
     name: 'Love Point Cafe',
-    category: 'Cafe space',
-    image: '/images/love-point-cafe-hero.jpg',
-    alt: 'Love Point Cafe counter and cafe sign',
-    credit: 'Photo by Naman Kunwar',
+    category: 'Cafe exterior',
+    image: '/images/love-point-cafe-gallery-exterior.png',
+    alt: 'Love Point Cafe exterior in daylight',
   },
-  ...menuData.map((item) => ({
-    name: item.name,
-    category: 'Menu favourite',
-    image: item.image,
-    alt: item.name,
-  })),
-  ...inspirationGalleryItems,
+  {
+    name: 'A cosy corner',
+    category: 'Cafe interior',
+    image: '/images/love-point-cafe-gallery-moon-interior.png',
+    alt: 'Illuminated crescent moon decor inside the cafe',
+  },
+  {
+    name: 'Cafe wall art',
+    category: 'Cafe details',
+    image: '/images/love-point-cafe-gallery-wall-art.png',
+    alt: 'Framed cafe and chai illustrations on a golden wall',
+  },
+  {
+    name: 'Evenings at the cafe',
+    category: 'Cafe exterior',
+    image: '/images/love-point-cafe-gallery-night.png',
+    alt: 'Love Point Cafe warmly lit at night',
+  },
+  {
+    name: 'Inside Love Point Cafe',
+    category: 'Cafe interior',
+    image: '/images/love-point-cafe-gallery-interior.png',
+    alt: 'Seating and crescent moon decor inside the cafe',
+  },
+  {
+    name: 'Meet the team',
+    category: 'Our team',
+    image: '/images/love-point-cafe-gallery-team.png',
+    alt: 'Love Point Cafe team standing behind the counter',
+  },
 ]
 
 function Gallery() {
@@ -60,8 +49,8 @@ function Gallery() {
             A look around the cafe
           </h1>
           <p className="max-w-2xl leading-7 text-[#38251F]/70">
-            A look at our cafe and inspiration for the menu. Food, drink, and
-            atmosphere images are for visual reference.
+            Take a look inside Love Point Cafe, from our cosy interiors to the
+            people who make every visit special.
           </p>
         </header>
 

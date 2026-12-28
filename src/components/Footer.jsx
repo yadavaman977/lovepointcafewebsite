@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { cafeInfo, createWhatsAppUrl } from '../data/cafeInfo.js'
+import cafeLogo from '../assets/logo/love-point-cafe.png'
 import SocialLinks from './SocialLinks'
 
 function Footer() {
@@ -14,12 +15,14 @@ function Footer() {
         <div>
           <Link
             to="/"
-            className="inline-block rounded-lg font-serif text-2xl font-bold text-white transition-opacity hover:opacity-80"
+            aria-label="Love Point Cafe home"
+            className="inline-flex items-center rounded-lg transition-opacity hover:opacity-80"
           >
-            LOVE POINT
-            <span className="mt-1 block text-[10px] tracking-[5px]">
-              CAFE
-            </span>
+            <img
+              src={cafeLogo}
+              alt=""
+              className="h-24 w-32 object-contain"
+            />
           </Link>
           <p className="mt-3 max-w-xs text-sm leading-6 text-[#F7F0E7]/70">
             Momos, chowmein, and fries in Biratnagar.

@@ -1,12 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="16" fill="#6B1F32" />
-  <text
-    x="32"
-    y="43"
+  <path
+    d="M25 11c-5 5 5 6 0 12m13-12c-5 5 5 6 0 12"
+    fill="none"
+    stroke="#F7D9C2"
+    stroke-linecap="round"
+    stroke-width="3.5"
+  />
+  <path
+    d="M15 29h31v7c0 10-7 17-15.5 17S15 46 15 36v-7Z"
     fill="#F7F0E7"
-    font-family="Georgia, serif"
-    font-size="29"
-    font-weight="700"
-    text-anchor="middle"
-  >LP</text>
+    stroke="#E8C79D"
+    stroke-linejoin="round"
+    stroke-width="2.5"
+  />
+  <path
+    d="M46 32h3a6 6 0 0 1 0 12h-5"
+    fill="none"
+    stroke="#F7F0E7"
+    stroke-linecap="round"
+    stroke-width="4"
+  />
+  <path
+    d="M15 29c0 4 31 4 31 0"
+    fill="none"
+    stroke="#6B1F32"
+    stroke-width="3"
+  />
+  <path
+    d="M18 57h27"
+    fill="none"
+    stroke="#F7D9C2"
+    stroke-linecap="round"
+    stroke-width="3"
+  />
 </svg>
