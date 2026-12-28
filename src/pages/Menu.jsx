@@ -63,9 +63,27 @@ function Menu() {
             </p>
           </header>
 
+          <div className="min-w-0 md:hidden">
+            <label className="sr-only" htmlFor="menu-category-select">
+              Choose a menu category
+            </label>
+            <select
+              id="menu-category-select"
+              value={selectedCategory}
+              onChange={(event) => chooseCategory(event.target.value)}
+              className="w-full rounded-xl border border-[#38251F]/10 bg-white px-4 py-3 text-base text-[#38251F] shadow-sm"
+            >
+              {fullMenuData.map((section) => (
+                <option key={section.category} value={section.category}>
+                  {section.category}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <nav
             aria-labelledby="menu-categories-heading"
-            className="min-w-0 rounded-xl border border-[#38251F]/10 bg-white p-3 shadow-sm"
+            className="hidden min-w-0 rounded-xl border border-[#38251F]/10 bg-white p-3 shadow-sm md:block"
           >
             <h2
               id="menu-categories-heading"

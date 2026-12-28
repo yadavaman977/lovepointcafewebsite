@@ -245,7 +245,7 @@ function ChatWidget() {
               onChange={(event) => setQuestion(event.target.value)}
               maxLength={280}
               placeholder="Type a question..."
-              className="min-w-0 flex-1 rounded-lg border border-[#38251F]/20 px-3 py-2 text-sm text-[#38251F] outline-none focus:border-[#6B1F32]"
+              className="min-w-0 flex-1 rounded-lg border border-[#38251F]/20 px-3 py-2 text-base text-[#38251F] outline-none focus:border-[#6B1F32] sm:text-sm"
             />
             <button
               type="submit"
