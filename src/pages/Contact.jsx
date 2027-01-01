@@ -118,7 +118,7 @@ function Contact() {
                 </h3>
               </div>
               <a
-                href={cafeInfo.mapsUrl}
+                href={cafeInfo.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open Love Point Cafe directions in Google Maps"

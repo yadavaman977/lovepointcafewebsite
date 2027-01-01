@@ -211,7 +211,7 @@ function ChatWidget() {
               Menu
             </Link>
             <a
-              href={cafeInfo.mapsUrl}
+              href={cafeInfo.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2 py-1 underline underline-offset-2"

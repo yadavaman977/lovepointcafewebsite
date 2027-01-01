@@ -77,7 +77,7 @@ function Footer() {
               WhatsApp
             </a>
             <a
-              href={cafeInfo.mapsUrl}
+              href={cafeInfo.directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 transition-colors hover:text-white"

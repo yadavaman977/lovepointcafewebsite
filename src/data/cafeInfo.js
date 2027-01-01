@@ -8,6 +8,8 @@ export const cafeInfo = {
   openingHours: '10:00 AM–10:00 PM',
   mapsUrl:
     'https://www.google.com/maps/place/THE+LOVE+POINT+CAFE/@26.4449803,87.2799086,17z',
+  directionsUrl:
+    'https://www.google.com/maps/dir/?api=1&destination=26.4449803%2C87.2799086',
   socialProfiles: [
     { name: 'Facebook', url: null },
     { name: 'Instagram', url: null },

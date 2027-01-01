@@ -4,12 +4,13 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Clock3,
   MapPin,
   Star,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { cafeInfo, createWhatsAppUrl } from '../data/cafeInfo.js'
-import menuData from '../data/menuData.js'
+import fullMenuData from '../data/fullMenuData.js'
 import { orderPlatforms } from '../data/orderPlatforms.js'
 
 const googleMapsReviewUrl =
@@ -17,12 +18,6 @@ const googleMapsReviewUrl =
 const orderUrl = createWhatsAppUrl(
   'Hello Love Point Cafe! I would like to place an order.',
 )
-
-function orderItemUrl(item) {
-  return createWhatsAppUrl(
-    `Hello Love Point Cafe! I would like to order ${item.name} (Rs. ${item.price}).`,
-  )
-}
 
 function shortenReview(text) {
   if (text.length <= 120) {
@@ -48,7 +43,6 @@ const reviews = [
     text: 'Promising small cafe, food was good and price also reasonable. Small place but looked very clean.',
   },
 ]
-const reviewGroups = [reviews, reviews]
 const heroSlides = [
   {
     image: '/images/love-point-cafe-exterior.png',
@@ -61,6 +55,18 @@ const heroSlides = [
     position: 'center',
   },
 ]
+const cafeSpecials = fullMenuData
+  .filter((section) =>
+    ['Special Starter', 'Kulhad Pizza'].includes(section.category),
+  )
+  .map((section) => {
+    const isMatkaMomo = section.category === 'Special Starter'
+
+    return {
+      name: isMatkaMomo ? 'Matka Mo:Mo' : 'Kulhad Pizza',
+      image: section.image,
+    }
+  })
 
 function Home() {
   const [activeHeroSlide, setActiveHeroSlide] = useState(0)
@@ -111,39 +117,41 @@ function Home() {
           <div className="max-w-3xl">
             <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[2px] text-[#F7D9C2]">
               <MapPin size={15} aria-hidden="true" />
-              Biratnagar · Araniko Marg
+              Love Point Cafe
             </p>
             <h1 className="mb-5 max-w-xl font-serif text-4xl leading-[1.02] tracking-tight text-[#F7F0E7] sm:text-5xl lg:text-7xl">
-              Momos, chowmein
-              <span className="mt-2 block text-[#E8C79D]">and more.</span>
+              A welcoming cafe
+              <span className="mt-2 block text-[#E8C79D]">in Biratnagar.</span>
             </h1>
             <p className="mb-7 max-w-lg text-base leading-7 text-[#F7F0E7]/75 md:text-lg">
-              Find us on Araniko Marg in Biratnagar. Browse the menu or send an
-              order online.
+              Enjoy freshly prepared cafe favourites at our Araniko Marg
+              location.
+            </p>
+            <p className="mb-7 inline-flex items-center gap-2 text-sm text-[#F7F0E7]/80">
+              <Clock3 size={16} aria-hidden="true" />
+              {cafeInfo.openingHours}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/menu"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F7F0E7] px-6 py-3.5 text-sm font-semibold text-[#38251F] shadow-md transition duration-200 hover:-translate-y-0.5 hover:bg-white"
               >
-                Explore the menu
+                View menu
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <a
-                href={orderPlatforms[0].url}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
-                Order on Mero Kinmel
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+                Contact us
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
             <a
               href="#reviews"
               className="mt-5 inline-flex items-center gap-2 rounded-lg py-2 text-sm font-medium text-[#F7D9C2] transition-colors hover:text-white"
             >
-              Read guest reviews
+              See guest reviews
               <ArrowRight size={15} aria-hidden="true" />
             </a>
           </div>
@@ -197,18 +205,20 @@ function Home() {
         </nav>
       </section>
 
-      <section id="menu" className="bg-white/70 py-14 md:py-20">
+      <section id="menu" className="bg-white/70 py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-5 md:mb-10">
             <header>
               <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#6B1F32]">
-                From the menu
+                Our specialities
               </p>
               <h2 className="font-serif text-3xl text-[#38251F] md:text-5xl">
-                Cafe favourites
+                House specials
               </h2>
-              <p className="mt-2 text-sm text-[#38251F]/60">
-                Food images are for visual reference; actual presentation may vary.
+              <p className="mt-3 max-w-xl text-sm leading-6 text-[#38251F]/60">
+                Discover signature selections from the Love Point Cafe menu.
+                Food images are for visual reference; actual presentation may
+                vary.
               </p>
             </header>
             <Link
@@ -223,42 +233,25 @@ function Home() {
               />
             </Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {menuData.slice(0, 3).map((item) => (
+          <div className="mx-auto grid max-w-3xl gap-5 md:grid-cols-2">
+            {cafeSpecials.map((special) => (
               <article
-                key={item.name}
-                className="overflow-hidden rounded-xl border border-[#38251F]/[0.07] bg-white shadow-sm"
+                key={special.name}
+                className="group overflow-hidden rounded-2xl border border-[#38251F]/[0.08] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <div className="relative overflow-hidden">
+                <div className="aspect-[16/9] overflow-hidden bg-[#EFE5DA]">
                   <img
-                    src={item.image}
-                    alt={item.name}
+                    src={special.image}
+                    alt={special.name}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/3] w-full object-cover"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="p-5">
-                  <div className="mb-3 flex items-start justify-between gap-4">
-                    <h3 className="font-serif text-xl text-[#38251F]">
-                      {item.name}
-                    </h3>
-                    <span className="shrink-0 rounded-full bg-[#6B1F32]/[0.07] px-3 py-1 text-sm font-semibold text-[#6B1F32]">
-                      Rs. {item.price}
-                    </span>
-                  </div>
-                  <p className="mb-5 min-h-12 text-sm leading-6 text-[#38251F]/65">
-                    {item.description}
-                  </p>
-                  <a
-                    href={orderItemUrl(item)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#6B1F32] transition hover:gap-3"
-                  >
-                    Order this
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
+                <div className="p-4 sm:p-5">
+                  <h3 className="font-serif text-xl text-[#38251F] sm:text-2xl">
+                    {special.name}
+                  </h3>
                 </div>
               </article>
             ))}
@@ -269,29 +262,29 @@ function Home() {
       <section
         id="order-online"
         aria-labelledby="order-online-title"
-        className="bg-[#F7F0E7] py-14 md:py-20"
+        className="bg-[#F7F0E7] py-16 md:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <header className="mb-8 text-center md:mb-10">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#6B1F32]">
-              Order online
+              Also available
             </p>
             <h2
               id="order-online-title"
               className="font-serif text-3xl text-[#38251F] md:text-5xl"
             >
-              Find us on your favorite platform
+              Find us on local platforms
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#38251F]/65 md:text-base">
-              Choose a platform to browse and order. Mero Kinmel links directly
-              to the Love Point Cafe menu.
+              Love Point Cafe is also listed on these online platforms. Search
+              for us in each app.
             </p>
           </header>
           <div className="grid gap-4 md:grid-cols-3">
-            {orderPlatforms.map((platform, index) => (
+            {orderPlatforms.map((platform) => (
               <article
                 key={platform.name}
-                className="flex flex-col rounded-2xl border border-[#38251F]/10 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md"
+                className="flex flex-col rounded-2xl border border-[#38251F]/10 bg-white p-6 shadow-sm"
               >
                 <div className="mb-5 flex min-h-12 items-center justify-between">
                   <img
@@ -299,13 +292,11 @@ function Home() {
                     alt={`${platform.name} logo`}
                     loading="lazy"
                     decoding="async"
-                    className="h-12 max-w-36 rounded-lg object-contain"
+                    className="h-12 w-12 rounded-xl border border-[#38251F]/[0.08] bg-white p-1.5 object-contain"
                   />
-                  {index === 0 && (
-                    <span className="rounded-full bg-[#6B1F32]/[0.08] px-3 py-1 text-xs font-semibold text-[#6B1F32]">
-                      Cafe menu
-                    </span>
-                  )}
+                  <span className="rounded-full bg-[#6B1F32]/[0.08] px-3 py-1 text-[10px] font-bold uppercase tracking-[1.4px] text-[#6B1F32]">
+                    Also available
+                  </span>
                 </div>
                 <h3 className="font-serif text-2xl text-[#38251F]">
                   {platform.name}
@@ -313,15 +304,6 @@ function Home() {
                 <p className="mt-2 flex-1 text-sm leading-6 text-[#38251F]/65">
                   {platform.description}
                 </p>
-                <a
-                  href={platform.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 self-start rounded-full bg-[#6B1F32] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#38251F]"
-                >
-                  {platform.action}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
               </article>
             ))}
           </div>
@@ -331,12 +313,12 @@ function Home() {
       <section
         id="reviews"
         aria-labelledby="reviews-title"
-        className="bg-[#EFE5DA] py-12 md:py-16"
+        className="bg-[#EFE5DA] py-16 md:py-24"
       >
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <header className="mb-7 text-center">
+          <header className="mb-9 text-center">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#6B1F32]">
-              Google Maps
+              Guest feedback
             </p>
             <h2
               id="reviews-title"
@@ -344,72 +326,57 @@ function Home() {
             >
               Guest reviews
             </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#38251F]/65 md:text-base">
+              A few words from people who have visited Love Point Cafe.
+            </p>
           </header>
-          <div className="mx-auto max-w-4xl">
-            <div
-              className="review-marquee"
-              role="group"
-              aria-label="Google guest review highlights"
-            >
-              <div className="review-track">
-                {reviewGroups.map((reviewGroup, groupIndex) => {
-                  const isDuplicate = groupIndex === 1
-
-                  return (
-                    <div
-                      key={groupIndex}
-                      className={`review-track-group${isDuplicate ? ' review-track-duplicate' : ''}`}
-                      aria-hidden={isDuplicate}
-                    >
-                      {reviewGroup.map((review) => (
-                        <article
-                          key={review.name}
-                          className="review-card w-[min(82vw,28rem)] flex-shrink-0 rounded-2xl border border-[#38251F]/10 bg-[#F7F0E7] p-5 shadow-sm transition-shadow duration-300 hover:shadow-lg"
-                        >
-                          <div className="mb-3 flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6B1F32] text-sm font-semibold text-white">
-                              {review.initials}
-                            </div>
-                            <div>
-                              <p className="font-semibold text-[#38251F]">
-                                {review.name}
-                              </p>
-                              <p className="mt-1 text-xs text-[#38251F]/55">
-                                {review.detail} · {review.date}
-                              </p>
-                            </div>
-                          </div>
-                          <div
-                            className="mb-3 flex gap-1 text-[#FBBC04]"
-                            role="img"
-                            aria-label="5 out of 5 stars on Google"
-                          >
-                            {[1, 2, 3, 4, 5].map((star) => (
-                              <Star
-                                key={star}
-                                size={15}
-                                fill="currentColor"
-                                aria-hidden="true"
-                              />
-                            ))}
-                          </div>
-                          <p className="mb-4 text-sm leading-6 text-[#38251F]/80">
-                            “{shortenReview(review.text)}”
-                          </p>
-                          <div className="border-t border-[#38251F]/10 pt-4">
-                            <p className="text-xs text-[#5F6368]">
-                              Google review
-                            </p>
-                          </div>
-                        </article>
-                      ))}
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
+          <div
+            className="mx-auto grid max-w-5xl gap-5 md:grid-cols-2"
+            role="group"
+            aria-label="Google guest review highlights"
+          >
+            {reviews.map((review) => (
+              <article
+                key={review.name}
+                className="rounded-2xl border border-[#38251F]/10 bg-[#F7F0E7] p-6 shadow-sm"
+              >
+                <div className="mb-3 flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#6B1F32] text-sm font-semibold text-white">
+                    {review.initials}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-[#38251F]">
+                      {review.name}
+                    </p>
+                    <p className="mt-1 text-xs text-[#38251F]/55">
+                      {review.detail} · {review.date}
+                    </p>
+                  </div>
+                </div>
+                <div
+                  className="mb-3 flex gap-1 text-[#FBBC04]"
+                  role="img"
+                  aria-label="5 out of 5 stars on Google"
+                >
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      size={15}
+                      fill="currentColor"
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
+                <p className="mb-4 text-sm leading-6 text-[#38251F]/80">
+                  “{shortenReview(review.text)}”
+                </p>
+                <div className="border-t border-[#38251F]/10 pt-4">
+                  <p className="text-xs text-[#5F6368]">Google review</p>
+                </div>
+              </article>
+            ))}
           </div>
-          <div className="review-cta mx-auto mt-7 flex max-w-4xl flex-col items-center justify-between gap-5 rounded-3xl border border-[#38251F]/10 bg-[#F7F0E7] p-6 text-center sm:flex-row sm:text-left md:px-8">
+          <div className="mx-auto mt-7 flex max-w-5xl flex-col items-center justify-between gap-5 rounded-2xl border border-[#38251F]/10 bg-white p-6 text-center sm:flex-row sm:text-left md:px-8">
             <div>
               <h3 className="font-serif text-xl text-[#38251F]">
                 More guest reviews
@@ -423,20 +390,16 @@ function Home() {
                 href={googleMapsReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#6B1F32]/25 px-5 py-3 text-sm font-semibold text-[#6B1F32] transition duration-200 hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#6B1F32]/25 px-5 py-3 text-sm font-semibold text-[#6B1F32] hover:bg-white"
               >
                 See all reviews
-                <ArrowUpRight
-                  size={16}
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
               <a
                 href={cafeInfo.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#6B1F32] px-5 py-3 text-sm font-medium text-[#F7F0E7] transition duration-200 hover:-translate-y-0.5 hover:bg-[#38251F]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#6B1F32] px-5 py-3 text-sm font-medium text-[#F7F0E7] hover:bg-[#38251F]"
               >
                 Write a review
                 <ArrowUpRight size={16} aria-hidden="true" />
@@ -447,37 +410,51 @@ function Home() {
       </section>
 
       <section className="px-5 pb-12 sm:px-6 md:pb-16">
-        <div className="mx-auto max-w-6xl rounded-2xl bg-[#38251F] px-6 py-9 text-[#F7F0E7] sm:px-9 md:px-12 md:py-12">
-          <div className="grid items-end gap-7 md:grid-cols-[1fr_auto] md:gap-10">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-[#38251F]/10 bg-white p-6 shadow-sm sm:p-8">
+          <div className="grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-10">
             <div className="max-w-2xl">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[2px] text-[#F7D9C2]">
-                Find us in Biratnagar
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[2px] text-[#6B1F32]">
+                Visit us
               </p>
-              <h2 className="mb-3 font-serif text-3xl md:text-5xl">
-                Come by for a bite
+              <h2 className="font-serif text-2xl text-[#38251F] sm:text-3xl">
+                Plan your visit
               </h2>
-              <p className="text-sm leading-6 text-[#F7F0E7]/75">
-                {cafeInfo.shortAddress}
-              </p>
-              <p className="mt-2 text-sm text-[#F7F0E7]/75">
-                Hours: {cafeInfo.openingHours}
-              </p>
+              <div className="mt-4 flex flex-col gap-3 text-sm leading-6 text-[#38251F]/70 sm:flex-row sm:flex-wrap sm:gap-x-6">
+                <p className="flex items-start gap-2">
+                  <MapPin
+                    size={17}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-[#6B1F32]"
+                  />
+                  {cafeInfo.shortAddress}
+                </p>
+                <p className="flex items-start gap-2">
+                  <Clock3
+                    size={17}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-[#6B1F32]"
+                  />
+                  {cafeInfo.openingHours}
+                </p>
+              </div>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F7F0E7] px-5 py-3 text-sm font-semibold text-[#38251F] transition-colors hover:bg-white"
+              <a
+                href={cafeInfo.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#6B1F32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#38251F]"
               >
-                Visit the cafe
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+                Get directions
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
               <a
                 href={orderUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full border border-white/30 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center rounded-full border border-[#6B1F32]/25 px-5 py-3 text-sm font-semibold text-[#6B1F32] transition-colors hover:bg-[#6B1F32]/[0.05]"
               >
-                Order on WhatsApp
+                Order via WhatsApp
               </a>
             </div>
           </div>

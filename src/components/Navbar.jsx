@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { orderPlatforms } from '../data/orderPlatforms.js'
 import cafeLogo from '../assets/logo/love-point-cafe.png'
 
 function Navbar() {
@@ -75,14 +74,12 @@ function Navbar() {
           ))}
         </div>
 
-        <a
-          href={orderPlatforms[0].url}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/menu"
           className="hidden rounded-full bg-[#6B1F32] px-6 py-3 text-sm font-medium text-[#F7F0E7] shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-[#38251F] md:block"
         >
           Order Now
-        </a>
+        </Link>
 
         <button
           ref={menuButtonRef}
@@ -120,14 +117,13 @@ function Navbar() {
             </NavLink>
           ))}
 
-          <a
-            href={orderPlatforms[0].url}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/menu"
+            onClick={() => setIsOpen(false)}
             className="mt-2 rounded-full bg-[#6B1F32] px-5 py-3 text-center text-sm font-medium text-[#F7F0E7] shadow-sm transition-colors hover:bg-[#38251F]"
           >
-            Order Now on Mero Kinmel
-          </a>
+            Order Now
+          </Link>
         </nav>
       )}
     </header>

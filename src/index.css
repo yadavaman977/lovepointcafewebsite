@@ -13,30 +13,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-.review-marquee {
-  overflow: hidden;
-}
-
-.review-track {
-  display: flex;
-  width: max-content;
-  animation: review-marquee-scroll 24s linear infinite;
-  will-change: transform;
-}
-
-.review-track-group {
-  display: flex;
-  flex: none;
-  gap: 1rem;
-  padding-right: 1rem;
-}
-
-@keyframes review-marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 img {
   display: block;
   max-width: 100%;
